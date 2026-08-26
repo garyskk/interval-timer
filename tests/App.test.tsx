@@ -4,18 +4,15 @@ import { describe, expect, it } from 'vitest'
 import App from '../src/App'
 
 describe('App', () => {
-  it('shows a placeholder after Start and returns to setup on Edit', async () => {
+  it('starts a run from setup and shows the prepare screen', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     await user.click(screen.getByRole('button', { name: /^start$/i }))
 
-    expect(screen.getByText('Ready')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /^start$/i })).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: /edit/i }))
-
-    expect(screen.getByRole('button', { name: /^start$/i })).toBeInTheDocument()
-    expect(screen.getByLabelText('Work value')).toHaveTextContent('20s')
+    expect(screen.getByText('Prepare')).toBeInTheDocument()
+    expect(screen.getByLabelText(/remaining/i)).toHaveTextContent('00:10')
+    expect(screen.getByRole('button', { name: /^pause$/i })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Work value')).not.toBeInTheDocument()
   })
 })

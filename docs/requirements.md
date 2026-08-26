@@ -84,14 +84,10 @@ stateDiagram-v2
 2. **Timer engine** [DONE] - [📄 Details](main/completed/req-002-timer-engine.md)
    - Pure clock-injected state machine with pause / resume / skip / end, zero-length phase skips, last-set/last-round rules, and a `useIntervalTimer` hook
 
-### 🔄 Pending Requirements
+3. **Run screen** [DONE] - [📄 Details](main/completed/req-003-run-screen.md)
+   - Fullscreen color-coded run UI with huge remaining time, pause / resume / skip / confirm-end, and a Finished vs Stopped summary
 
-3. **Run screen** [TODO]
-   - Fullscreen portrait run UI: huge remaining time, phase label, round `x/y` and set `x/y`.
-   - Colors: yellow Prepare, green Work, blue Rest, indigo Round rest, neutral Complete.
-   - Pause / resume / skip / end (end confirms). Complete summary: config used, elapsed, finished vs stopped, Start again / Edit.
-   - **Key Deliverables:** run screen + complete summary components, UI tests
-   - **Implementation Details:** `src/components/RunScreen.tsx`, `src/components/CompleteSummary.tsx`, `tests/RunScreen.test.tsx`
+### 🔄 Pending Requirements
 
 4. **Audio + wake lock** [TODO]
    - Web Audio beeps: 3-2-1 in the last 3s of a phase; distinct start-of-work / rest / round-rest / complete tones. Mute toggle.

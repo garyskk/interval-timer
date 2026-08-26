@@ -1,10 +1,28 @@
 import { useState } from 'react'
+import { RunScreen } from './components/RunScreen'
 import { SetupScreen } from './components/SetupScreen'
+import { useIntervalTimer } from './hooks/useIntervalTimer'
 import { DEFAULT_CONFIG, type TimerConfig } from './lib/duration'
 
 function App() {
   const [config, setConfig] = useState<TimerConfig>(DEFAULT_CONFIG)
-  const [started, setStarted] = useState(false)
+  const [view, setView] = useState<'setup' | 'run'>('setup')
+  const timer = useIntervalTimer()
+
+  if (view === 'run') {
+    return (
+      <RunScreen
+        snapshot={timer.snapshot}
+        config={config}
+        onPause={timer.pause}
+        onResume={timer.resume}
+        onSkip={timer.skip}
+        onEnd={timer.end}
+        onStartAgain={() => timer.start(config)}
+        onEdit={() => setView('setup')}
+      />
+    )
+  }
 
   return (
     <div className="min-h-dvh bg-slate-950 text-slate-100">
@@ -15,43 +33,15 @@ function App() {
         </p>
       </header>
       <main className="flex flex-col items-center px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        {started ? (
-          <StartedPlaceholder config={config} onEdit={() => setStarted(false)} />
-        ) : (
-          <SetupScreen
-            initialConfig={config}
-            onStart={(next) => {
-              setConfig(next)
-              setStarted(true)
-            }}
-          />
-        )}
+        <SetupScreen
+          initialConfig={config}
+          onStart={(next) => {
+            setConfig(next)
+            timer.start(next)
+            setView('run')
+          }}
+        />
       </main>
-    </div>
-  )
-}
-
-function StartedPlaceholder({
-  config,
-  onEdit,
-}: {
-  config: TimerConfig
-  onEdit: () => void
-}) {
-  return (
-    <div className="flex w-full max-w-md flex-col items-center gap-4 text-center">
-      <p className="text-lg font-medium text-emerald-400">Ready</p>
-      <p className="text-sm text-slate-400">
-        {config.sets} sets × {config.rounds} round{config.rounds === 1 ? '' : 's'} — run screen comes
-        next.
-      </p>
-      <button
-        type="button"
-        onClick={onEdit}
-        className="min-h-12 w-full rounded-xl border border-slate-700 px-4 py-3 font-medium text-slate-200 hover:bg-slate-800"
-      >
-        Edit
-      </button>
     </div>
   )
 }
