@@ -6,8 +6,8 @@ services:
     image: interval-timer:latest
     container_name: interval-timer
     restart: unless-stopped
-    ports:
-      - "8080:8080"
+    # ports:
+      # - "8080:8080"
     read_only: true
     user: "101:101"
     security_opt:
@@ -33,3 +33,36 @@ services:
       timeout: 5s
       start_period: 10s
       retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: interval-timer-tunnel
+    restart: unless-stopped
+    # Entrypoint already includes --no-autoupdate; token comes from TUNNEL_TOKEN below.
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+      # QUIC (UDP) is blocked on many networks/Docker hosts; fall back to the
+      # TCP-based HTTP/2 transport if you see "failed to dial to edge with quic" errors.
+      - TUNNEL_TRANSPORT_PROTOCOL=http2
+    depends_on:
+      interval-timer:
+        condition: service_healthy
+    read_only: true
+    user: "65532:0"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:noexec,nosuid,size=50m
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

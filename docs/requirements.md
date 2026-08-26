@@ -110,12 +110,12 @@ stateDiagram-v2
 10. **Set program from history** [DONE] - [📄 Details](main/completed/req-010-set-program-from-history.md)
    - Use a past workout’s stored config on the setup screen (does not auto-start)
 
+11. **Cloudflare tunnel sidecar** [DONE] - [📄 Details](main/completed/req-011-cloudflare-tunnel-sidecar.md)
+   - Hardened `cloudflared` sidecar; public HTTPS without inbound host ports; token via `CLOUDFLARE_TUNNEL_TOKEN`
+
 ### 🔄 Pending Requirements
 
-11. **Cloudflare tunnel sidecar** [TODO]
-   - `cloudflared` sidecar in `compose.yml` giving the app a public HTTPS URL without opening inbound ports (also satisfies PWA install HTTPS requirements).
-   - **Key Deliverables:** sidecar service, token via env
-   - **Implementation Details:** `TUNNEL_TOKEN` from `CLOUDFLARE_TUNNEL_TOKEN`, `TUNNEL_TRANSPORT_PROTOCOL=http2`. Hardened like the main service. Same pattern as show-your-hands req-007.
+_None — v1 list is complete._
 
 ## Notes
 - Client-side only — no backend, no Supabase, no server-side timer.

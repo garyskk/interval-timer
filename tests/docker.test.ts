@@ -46,9 +46,19 @@ describe('compose.yml', () => {
     expect(compose).toMatch(/healthcheck:/)
   })
 
-  it('does not include the Cloudflare sidecar yet', () => {
-    expect(compose).not.toMatch(/cloudflared/)
-    expect(compose).not.toMatch(/CLOUDFLARE_TUNNEL_TOKEN/)
+  it('runs a hardened cloudflared sidecar with token from env', () => {
+    expect(compose).toMatch(/image:\s*cloudflare\/cloudflared/)
+    expect(compose).toMatch(/command:\s*tunnel run/)
+    expect(compose).toMatch(/TUNNEL_TOKEN=\$\{CLOUDFLARE_TUNNEL_TOKEN\}/)
+    expect(compose).toMatch(/TUNNEL_TRANSPORT_PROTOCOL=http2/)
+    expect(compose).toMatch(/user:\s*"65532:0"/)
+    expect(compose).toMatch(/condition:\s*service_healthy/)
+    expect(compose).toMatch(/cpus:\s*"0\.25"/)
+    expect(compose).toMatch(/memory:\s*128M/)
+  })
+
+  it('does not publish inbound host ports', () => {
+    expect(compose).not.toMatch(/^\s+-\s*"8080:8080"/m)
   })
 })
 
@@ -74,5 +84,13 @@ describe('.dockerignore', () => {
     expect(dockerignore).toMatch(/^dist$/m)
     expect(dockerignore).toMatch(/^tests\/$/m)
     expect(dockerignore).toMatch(/^\.env$/m)
+  })
+})
+
+describe('.env.example', () => {
+  it('documents CLOUDFLARE_TUNNEL_TOKEN without a real secret', () => {
+    const example = read('.env.example')
+    expect(example).toMatch(/CLOUDFLARE_TUNNEL_TOKEN=/)
+    expect(example).not.toMatch(/CLOUDFLARE_TUNNEL_TOKEN=.+/)
   })
 })
