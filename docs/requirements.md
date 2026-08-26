@@ -1,7 +1,9 @@
 # Interval Timer
 
 ## Background
-A phone-first HIIT interval timer web app for gym use: configure Prepare / Work / Rest / Sets / Rounds / Round rest, then run a fullscreen color-coded timer with beeps, pause / resume / skip / end, and a screen wake lock. Inspired by [Interval Timer: HIIT Workout](https://apps.apple.com/hk/app/interval-timer-hiit-workout/id1596127692?l=en-GB) (classic Work / Rest / Sets / Rounds, music-friendly audio); native-only pieces (Apple Watch, Health, iCloud, ads) are not copied. Entirely client-side — no backend, no auth, no Supabase. Last-used settings and workout history live in `localStorage`. Stack matches show-your-hands (Vite + React + TypeScript + Tailwind, Vitest, hardened Docker → `nginxinc/nginx-unprivileged`, Cloudflare tunnel sidecar) plus an installable PWA.
+A phone-first HIIT interval timer web app for gym use: configure Prepare / Work / Rest / Sets / Rounds / Round rest, then run a fullscreen color-coded timer with beeps, pause / resume / skip / end, and a screen wake lock. Inspired by [Interval Timer: HIIT Workout](https://apps.apple.com/hk/app/interval-timer-hiit-workout/id1596127692?l=en-GB) (classic Work / Rest / Sets / Rounds, music-friendly audio); native-only pieces (Apple Watch, Health, iCloud, ads) are not copied. Entirely client-side — no backend, no auth, no Supabase. Last-used settings and workout history live in `localStorage`.
+
+**Stack:** Vite + React + TypeScript + Tailwind, Vitest (via `bun run test`), Bun as the package manager and script runtime (not Node/npm). Ships as a hardened Docker image: `oven/bun` builder → `nginxinc/nginx-unprivileged` runtime, plus a Cloudflare tunnel sidecar and an installable PWA. Same app shape as show-your-hands; tooling differs (Bun instead of Node).
 
 **Audience:** phone in the gym — portrait, huge digits, one-thumb controls, Safari and Chrome.
 
@@ -76,15 +78,10 @@ stateDiagram-v2
 
 ### ✅ Completed Requirements
 
-_(none yet)_
+1. **Scaffold + setup screen** [DONE] - [📄 Details](main/completed/req-001-scaffold-setup-screen.md)
+   - Vite + React + TypeScript + Tailwind app on **Bun**, phone-first setup screen (Prepare / Work / Rest / Sets / Rounds / Round rest), live total-duration estimate, and Start
 
 ### 🔄 Pending Requirements
-
-1. **Scaffold + setup screen** [TODO]
-   - Vite + React + TypeScript + Tailwind + Vitest scaffold (same pattern as show-your-hands req-001, without camera / HTTPS plugin).
-   - Phone-first setup screen: steppers for Prepare / Work / Rest / Sets / Rounds / Round rest, live total-duration estimate, Start button.
-   - **Key Deliverables:** project scaffold, setup form component, duration-estimate helper + unit tests
-   - **Implementation Details:** `src/App.tsx`, `src/components/SetupScreen.tsx`, `src/lib/duration.ts`, `tests/duration.test.ts`, `tests/SetupScreen.test.tsx`
 
 2. **Timer engine** [TODO]
    - Pure interval state machine: Prepare → (Work → Rest) × (Sets−1) → Work → Round rest? → next round → Complete.
@@ -123,9 +120,9 @@ _(none yet)_
    - **Implementation Details:** `vite-plugin-pwa` (or equivalent) in `vite.config.ts`, web app manifest, icons under `public/`. Verify add-to-home-screen on iPhone Safari and Android Chrome.
 
 8. **Dockerize** [TODO]
-   - Hardened multi-stage Dockerfile (Node build → `nginxinc/nginx-unprivileged:alpine`) + `compose.yml`.
+   - Hardened multi-stage Dockerfile (`oven/bun` install + `bun run build` → `nginxinc/nginx-unprivileged:alpine`) + `compose.yml`.
    - **Key Deliverables:** `Dockerfile`, `compose.yml`, `.dockerignore`
-   - **Implementation Details:** non-root, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, tmpfs, CPU/memory limits, healthcheck. Same pattern as show-your-hands req-006.
+   - **Implementation Details:** `COPY package.json bun.lock` then `bun install --frozen-lockfile`; no `package-lock.json`, no Node image. Non-root, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, tmpfs, CPU/memory limits, healthcheck. Same compose hardening as show-your-hands req-006.
 
 9. **Cloudflare tunnel sidecar** [TODO]
    - `cloudflared` sidecar in `compose.yml` giving the app a public HTTPS URL without opening inbound ports (also satisfies PWA install HTTPS requirements).
@@ -134,6 +131,7 @@ _(none yet)_
 
 ## Notes
 - Client-side only — no backend, no Supabase, no server-side timer.
+- **Bun, not Node:** `bun install`, `bun run dev`, `bun run test`, `bun run lint`, `bun run build`. Lockfile is `bun.lock` (commit it). Do not use npm/yarn/pnpm or `package-lock.json`. `bun test` is Bun’s own runner — use `bun run test` so Vitest runs.
 - Work sequentially through requirements above; each requires approval before moving to the next.
 - TDD: tests in `tests/` before implementation for engine, storage, and UI behavior that can be tested without a browser.
 - No README unless explicitly requested.
