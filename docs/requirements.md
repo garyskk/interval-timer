@@ -96,12 +96,10 @@ stateDiagram-v2
 6. **Workout history** [DONE] - [📄 Details](main/completed/req-006-workout-history.md)
    - Finished and stopped runs stored locally; History list with delete and empty state
 
-### 🔄 Pending Requirements
+7. **PWA** [DONE] - [📄 Details](main/completed/req-007-pwa.md)
+   - Installable standalone PWA with maskable icons, Apple meta tags, and an offline-cached app shell
 
-7. **PWA** [TODO]
-   - Installable, standalone display, offline cache of the app shell, maskable icon.
-   - **Key Deliverables:** PWA plugin/config, icons, offline verification
-   - **Implementation Details:** `vite-plugin-pwa` (or equivalent) in `vite.config.ts`, web app manifest, icons under `public/`. Verify add-to-home-screen on iPhone Safari and Android Chrome.
+### 🔄 Pending Requirements
 
 8. **Dockerize** [TODO]
    - Hardened multi-stage Dockerfile (`oven/bun` install + `bun run build` → `nginxinc/nginx-unprivileged:alpine`) + `compose.yml`.
