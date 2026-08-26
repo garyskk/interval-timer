@@ -81,13 +81,10 @@ stateDiagram-v2
 1. **Scaffold + setup screen** [DONE] - [📄 Details](main/completed/req-001-scaffold-setup-screen.md)
    - Vite + React + TypeScript + Tailwind app on **Bun**, phone-first setup screen (Prepare / Work / Rest / Sets / Rounds / Round rest), live total-duration estimate, and Start
 
-### 🔄 Pending Requirements
+2. **Timer engine** [DONE] - [📄 Details](main/completed/req-002-timer-engine.md)
+   - Pure clock-injected state machine with pause / resume / skip / end, zero-length phase skips, last-set/last-round rules, and a `useIntervalTimer` hook
 
-2. **Timer engine** [TODO]
-   - Pure interval state machine: Prepare → (Work → Rest) × (Sets−1) → Work → Round rest? → next round → Complete.
-   - Pause / resume / skip / end. Zero-length phases skipped. Last-set / last-round rules as above.
-   - **Key Deliverables:** `timerEngine.ts` + hook wrapper, table-driven unit tests
-   - **Implementation Details:** `src/lib/timerEngine.ts`, `src/hooks/useIntervalTimer.ts`, `tests/timerEngine.test.ts`. Injected clock; elapsed time via `performance.now()` (or injected `now()`). Tests cover phase order, zero-length phases, last-set/last-round, skip, pause elapsed time.
+### 🔄 Pending Requirements
 
 3. **Run screen** [TODO]
    - Fullscreen portrait run UI: huge remaining time, phase label, round `x/y` and set `x/y`.
