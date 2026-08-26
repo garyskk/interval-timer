@@ -3,11 +3,12 @@ import { RunScreen } from './components/RunScreen'
 import { SetupScreen } from './components/SetupScreen'
 import { useIntervalTimer } from './hooks/useIntervalTimer'
 import { playCue, setMuted as setAudioMuted, unlockAudio } from './lib/audio'
-import { DEFAULT_CONFIG, type TimerConfig } from './lib/duration'
+import { type TimerConfig } from './lib/duration'
+import { loadSettings } from './lib/storage'
 import { setWakeLockDesired } from './lib/wakeLock'
 
 function App() {
-  const [config, setConfig] = useState<TimerConfig>(DEFAULT_CONFIG)
+  const [config, setConfig] = useState<TimerConfig>(() => loadSettings())
   const [view, setView] = useState<'setup' | 'run'>('setup')
   const [muted, setMuted] = useState(false)
   const timer = useIntervalTimer({ onCue: playCue })

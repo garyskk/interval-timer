@@ -8,6 +8,7 @@ import {
   estimateDurationSeconds,
   formatSeconds,
 } from '../lib/duration'
+import { saveSettings } from '../lib/storage'
 
 const FIELDS: {
   key: ConfigKey
@@ -32,7 +33,11 @@ export function SetupScreen({ onStart, initialConfig = DEFAULT_CONFIG }: SetupSc
   const estimate = formatSeconds(estimateDurationSeconds(config))
 
   function step(key: ConfigKey, delta: number) {
-    setConfig((current) => clampConfig({ ...current, [key]: current[key] + delta }))
+    setConfig((current) => {
+      const next = clampConfig({ ...current, [key]: current[key] + delta })
+      saveSettings(next)
+      return next
+    })
   }
 
   return (
@@ -91,7 +96,10 @@ export function SetupScreen({ onStart, initialConfig = DEFAULT_CONFIG }: SetupSc
 
       <button
         type="button"
-        onClick={() => onStart(config)}
+        onClick={() => {
+          saveSettings(config)
+          onStart(config)
+        }}
         className="min-h-14 w-full rounded-xl bg-emerald-600 px-4 py-4 text-lg font-semibold text-white hover:bg-emerald-500"
       >
         Start

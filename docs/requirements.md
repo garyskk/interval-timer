@@ -90,12 +90,10 @@ stateDiagram-v2
 4. **Audio + wake lock** [DONE] - [📄 Details](main/completed/req-004-audio-wake-lock.md)
    - Web Audio beeps from engine cues, mute toggle, screen wake lock while running
 
-### 🔄 Pending Requirements
+5. **Last-settings persistence** [DONE] - [📄 Details](main/completed/req-005-last-settings-persistence.md)
+   - Last-used timer config restored from `localStorage` on the setup screen; saved on stepper change and Start
 
-5. **Last-settings persistence** [TODO]
-   - Load last-used Prepare / Work / Rest / Sets / Rounds / Round rest from `localStorage` on the setup screen; save on Start (saving on stepper change is also fine).
-   - **Key Deliverables:** storage helpers + unit tests, setup screen wired to persistence
-   - **Implementation Details:** `src/lib/storage.ts`, `tests/storage.test.ts`
+### 🔄 Pending Requirements
 
 6. **Workout history** [TODO]
    - On complete or abandon, store date, config snapshot, elapsed, rounds/sets done, finished vs stopped.
