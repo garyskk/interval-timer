@@ -93,13 +93,10 @@ stateDiagram-v2
 5. **Last-settings persistence** [DONE] - [📄 Details](main/completed/req-005-last-settings-persistence.md)
    - Last-used timer config restored from `localStorage` on the setup screen; saved on stepper change and Start
 
-### 🔄 Pending Requirements
+6. **Workout history** [DONE] - [📄 Details](main/completed/req-006-workout-history.md)
+   - Finished and stopped runs stored locally; History list with delete and empty state
 
-6. **Workout history** [TODO]
-   - On complete or abandon, store date, config snapshot, elapsed, rounds/sets done, finished vs stopped.
-   - History list + delete + empty state. Same `localStorage` module as settings.
-   - **Key Deliverables:** history helpers + list UI + unit tests
-   - **Implementation Details:** extend `src/lib/storage.ts`, `src/components/HistoryList.tsx`, `tests/storage.test.ts`, `tests/HistoryList.test.tsx`
+### 🔄 Pending Requirements
 
 7. **PWA** [TODO]
    - Installable, standalone display, offline cache of the app shell, maskable icon.
