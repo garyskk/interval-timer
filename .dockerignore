@@ -10,8 +10,10 @@ coverage/
 *.spec.tsx
 tests/
 docs/
+scripts/
 README.md
 *.log
 npm-debug.log*
+bun-debug.log*
 .vscode
 .DS_Store

@@ -99,12 +99,10 @@ stateDiagram-v2
 7. **PWA** [DONE] - [📄 Details](main/completed/req-007-pwa.md)
    - Installable standalone PWA with maskable icons, Apple meta tags, and an offline-cached app shell
 
-### 🔄 Pending Requirements
+8. **Dockerize** [DONE] - [📄 Details](main/completed/req-008-dockerize.md)
+   - Hardened multi-stage Dockerfile (`oven/bun` + `bun run build` → `nginxinc/nginx-unprivileged:alpine`) and `compose.yml`
 
-8. **Dockerize** [TODO]
-   - Hardened multi-stage Dockerfile (`oven/bun` install + `bun run build` → `nginxinc/nginx-unprivileged:alpine`) + `compose.yml`.
-   - **Key Deliverables:** `Dockerfile`, `compose.yml`, `.dockerignore`
-   - **Implementation Details:** `COPY package.json bun.lock` then `bun install --frozen-lockfile`; no `package-lock.json`, no Node image. Non-root, `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, tmpfs, CPU/memory limits, healthcheck. Same compose hardening as show-your-hands req-006.
+### 🔄 Pending Requirements
 
 9. **Cloudflare tunnel sidecar** [TODO]
    - `cloudflared` sidecar in `compose.yml` giving the app a public HTTPS URL without opening inbound ports (also satisfies PWA install HTTPS requirements).
