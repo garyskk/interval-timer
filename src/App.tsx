@@ -11,6 +11,7 @@ import {
   deleteHistoryEntry,
   loadHistory,
   loadSettings,
+  saveSettings,
   type WorkoutRecord,
 } from './lib/storage'
 import { setWakeLockDesired } from './lib/wakeLock'
@@ -92,6 +93,11 @@ function App() {
             entries={history}
             onBack={() => setView('setup')}
             onDelete={(id) => setHistory(deleteHistoryEntry(id))}
+            onUse={(next) => {
+              saveSettings(next)
+              setConfig(next)
+              setView('setup')
+            }}
           />
         ) : (
           <>

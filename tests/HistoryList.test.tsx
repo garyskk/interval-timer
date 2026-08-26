@@ -28,12 +28,12 @@ const records: WorkoutRecord[] = [
 
 describe('HistoryList', () => {
   it('shows an empty state', () => {
-    render(<HistoryList entries={[]} onDelete={vi.fn()} onBack={vi.fn()} />)
+    render(<HistoryList entries={[]} onDelete={vi.fn()} onBack={vi.fn()} onUse={vi.fn()} />)
     expect(screen.getByText(/no workouts yet/i)).toBeInTheDocument()
   })
 
   it('lists finished and stopped workouts with elapsed time', () => {
-    render(<HistoryList entries={records} onDelete={vi.fn()} onBack={vi.fn()} />)
+    render(<HistoryList entries={records} onDelete={vi.fn()} onBack={vi.fn()} onUse={vi.fn()} />)
     expect(screen.getByText('Stopped')).toBeInTheDocument()
     expect(screen.getByText('Finished')).toBeInTheDocument()
     expect(screen.getByText('01:00')).toBeInTheDocument()
@@ -44,12 +44,25 @@ describe('HistoryList', () => {
     const user = userEvent.setup()
     const onDelete = vi.fn()
     const onBack = vi.fn()
-    render(<HistoryList entries={records} onDelete={onDelete} onBack={onBack} />)
+    render(<HistoryList entries={records} onDelete={onDelete} onBack={onBack} onUse={vi.fn()} />)
 
     await user.click(screen.getAllByRole('button', { name: /delete workout/i })[0])
     expect(onDelete).toHaveBeenCalledWith('newer')
 
     await user.click(screen.getByRole('button', { name: /^back$/i }))
     expect(onBack).toHaveBeenCalledTimes(1)
+  })
+
+  it('uses a workout program without deleting it', async () => {
+    const user = userEvent.setup()
+    const onUse = vi.fn()
+    const onDelete = vi.fn()
+    render(
+      <HistoryList entries={records} onDelete={onDelete} onBack={vi.fn()} onUse={onUse} />,
+    )
+
+    await user.click(screen.getAllByRole('button', { name: /use this program/i })[0])
+    expect(onUse).toHaveBeenCalledWith(records[0].config)
+    expect(onDelete).not.toHaveBeenCalled()
   })
 })

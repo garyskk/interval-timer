@@ -60,6 +60,29 @@ describe('App', () => {
     expect(screen.getByText(/no workouts yet/i)).toBeInTheDocument()
   })
 
+  it('applies a history program onto the setup screen', async () => {
+    const user = userEvent.setup()
+    addHistoryEntry({
+      at: '2026-08-26T12:00:00.000Z',
+      elapsedMs: 240_000,
+      finished: true,
+      round: 1,
+      set: 8,
+      config: { ...DEFAULT_CONFIG, work: 45, rest: 15, sets: 6, rounds: 2 },
+    })
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /^history$/i }))
+    await user.click(screen.getByRole('button', { name: /use this program/i }))
+
+    expect(screen.getByLabelText('Work value')).toHaveTextContent('45s')
+    expect(screen.getByLabelText('Rest value')).toHaveTextContent('15s')
+    expect(screen.getByLabelText('Sets value')).toHaveTextContent('6')
+    expect(screen.getByLabelText('Rounds value')).toHaveTextContent('2')
+    expect(loadSettings().work).toBe(45)
+    expect(loadSettings().rounds).toBe(2)
+  })
+
   it('force-refreshes the PWA from the setup screen, not the run screen', async () => {
     const user = userEvent.setup()
     render(<App />)

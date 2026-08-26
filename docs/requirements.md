@@ -17,6 +17,7 @@ A phone-first HIIT interval timer web app for gym use: configure Prepare / Work 
 - Pause / resume / skip interval / end workout
 - Screen wake lock while running
 - Local workout history
+- Reuse a past workout’s program (Prepare / Work / Rest / Sets / Rounds / Round rest) from History
 - English UI only
 - Installable PWA (offline + home-screen, standalone)
 - Force-refresh control so a rebuilt PWA can drop a stale service-worker cache
@@ -106,9 +107,12 @@ stateDiagram-v2
 9. **PWA force refresh** [DONE] - [📄 Details](main/completed/req-009-pwa-force-refresh.md)
    - Rare-use Refresh icon beside History that unregisters the service worker, clears caches, and reloads after a rebuild
 
+10. **Set program from history** [DONE] - [📄 Details](main/completed/req-010-set-program-from-history.md)
+   - Use a past workout’s stored config on the setup screen (does not auto-start)
+
 ### 🔄 Pending Requirements
 
-10. **Cloudflare tunnel sidecar** [TODO]
+11. **Cloudflare tunnel sidecar** [TODO]
    - `cloudflared` sidecar in `compose.yml` giving the app a public HTTPS URL without opening inbound ports (also satisfies PWA install HTTPS requirements).
    - **Key Deliverables:** sidecar service, token via env
    - **Implementation Details:** `TUNNEL_TOKEN` from `CLOUDFLARE_TUNNEL_TOKEN`, `TUNNEL_TRANSPORT_PROTOCOL=http2`. Hardened like the main service. Same pattern as show-your-hands req-007.
