@@ -5,6 +5,7 @@ import { SetupScreen } from './components/SetupScreen'
 import { useIntervalTimer } from './hooks/useIntervalTimer'
 import { playCue, setMuted as setAudioMuted, unlockAudio } from './lib/audio'
 import { type TimerConfig } from './lib/duration'
+import { forceRefreshApp } from './lib/pwaRefresh'
 import {
   addHistoryEntry,
   deleteHistoryEntry,
@@ -104,13 +105,37 @@ function App() {
                 setView('run')
               }}
             />
-            <button
-              type="button"
-              onClick={() => setView('history')}
-              className="mt-4 min-h-12 w-full max-w-md rounded-xl border border-slate-700 px-4 font-medium text-slate-300 hover:bg-slate-800"
-            >
-              History
-            </button>
+            <div className="mt-4 flex w-full max-w-md items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setView('history')}
+                className="min-h-12 min-w-0 flex-1 rounded-xl border border-slate-700 px-4 font-medium text-slate-300 hover:bg-slate-800"
+              >
+                History
+              </button>
+              <button
+                type="button"
+                aria-label="Reload app to get the latest version"
+                onClick={() => {
+                  void forceRefreshApp()
+                }}
+                className="inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center rounded-xl border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-5 w-5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+              </button>
+            </div>
           </>
         )}
       </main>

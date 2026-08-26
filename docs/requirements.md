@@ -19,6 +19,7 @@ A phone-first HIIT interval timer web app for gym use: configure Prepare / Work 
 - Local workout history
 - English UI only
 - Installable PWA (offline + home-screen, standalone)
+- Force-refresh control so a rebuilt PWA can drop a stale service-worker cache
 - Dockerize + Cloudflare tunnel sidecar
 
 ### Out of scope (v1)
@@ -102,9 +103,12 @@ stateDiagram-v2
 8. **Dockerize** [DONE] - [📄 Details](main/completed/req-008-dockerize.md)
    - Hardened multi-stage Dockerfile (`oven/bun` + `bun run build` → `nginxinc/nginx-unprivileged:alpine`) and `compose.yml`
 
+9. **PWA force refresh** [DONE] - [📄 Details](main/completed/req-009-pwa-force-refresh.md)
+   - Rare-use Refresh icon beside History that unregisters the service worker, clears caches, and reloads after a rebuild
+
 ### 🔄 Pending Requirements
 
-9. **Cloudflare tunnel sidecar** [TODO]
+10. **Cloudflare tunnel sidecar** [TODO]
    - `cloudflared` sidecar in `compose.yml` giving the app a public HTTPS URL without opening inbound ports (also satisfies PWA install HTTPS requirements).
    - **Key Deliverables:** sidecar service, token via env
    - **Implementation Details:** `TUNNEL_TOKEN` from `CLOUDFLARE_TUNNEL_TOKEN`, `TUNNEL_TRANSPORT_PROTOCOL=http2`. Hardened like the main service. Same pattern as show-your-hands req-007.

@@ -1,9 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '../src/App'
 import { DEFAULT_CONFIG } from '../src/lib/duration'
+import { forceRefreshApp } from '../src/lib/pwaRefresh'
 import { addHistoryEntry, loadSettings, saveSettings } from '../src/lib/storage'
+
+vi.mock('../src/lib/pwaRefresh', () => ({
+  forceRefreshApp: vi.fn(),
+}))
 
 describe('App', () => {
   it('starts a run from setup and shows the prepare screen', async () => {
@@ -53,5 +58,16 @@ describe('App', () => {
 
     await user.click(screen.getByRole('button', { name: /delete workout/i }))
     expect(screen.getByText(/no workouts yet/i)).toBeInTheDocument()
+  })
+
+  it('force-refreshes the PWA from the setup screen, not the run screen', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: /reload app to get the latest version/i }))
+    expect(forceRefreshApp).toHaveBeenCalledOnce()
+
+    await user.click(screen.getByRole('button', { name: /^start$/i }))
+    expect(screen.queryByRole('button', { name: /reload app to get the latest version/i })).not.toBeInTheDocument()
   })
 })
