@@ -109,6 +109,16 @@ describe('RunScreen', () => {
     await user.click(screen.getByRole('button', { name: /^end now$/i }))
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
+
+  it('toggles mute from the run screen', async () => {
+    const user = userEvent.setup()
+    const onToggleMute = vi.fn()
+    render(
+      <RunScreen snapshot={snap()} config={config} {...noop} muted={false} onToggleMute={onToggleMute} />,
+    )
+    await user.click(screen.getByRole('button', { name: /mute sounds/i }))
+    expect(onToggleMute).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('CompleteSummary', () => {

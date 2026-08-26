@@ -87,14 +87,10 @@ stateDiagram-v2
 3. **Run screen** [DONE] - [📄 Details](main/completed/req-003-run-screen.md)
    - Fullscreen color-coded run UI with huge remaining time, pause / resume / skip / confirm-end, and a Finished vs Stopped summary
 
-### 🔄 Pending Requirements
+4. **Audio + wake lock** [DONE] - [📄 Details](main/completed/req-004-audio-wake-lock.md)
+   - Web Audio beeps from engine cues, mute toggle, screen wake lock while running
 
-4. **Audio + wake lock** [TODO]
-   - Web Audio beeps: 3-2-1 in the last 3s of a phase; distinct start-of-work / rest / round-rest / complete tones. Mute toggle.
-   - Must not take over the device music session.
-   - Wake Lock while running; release on pause / complete / end.
-   - **Key Deliverables:** beep module, wake-lock helper, mute control, unit tests with mocked Wake Lock / AudioContext
-   - **Implementation Details:** `src/lib/audio.ts`, `src/lib/wakeLock.ts`, `tests/audio.test.ts`, `tests/wakeLock.test.ts`. Engine emits cue events; UI plays them.
+### 🔄 Pending Requirements
 
 5. **Last-settings persistence** [TODO]
    - Load last-used Prepare / Work / Rest / Sets / Rounds / Round rest from `localStorage` on the setup screen; save on Start (saving on stepper change is also fine).

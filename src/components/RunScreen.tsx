@@ -26,6 +26,8 @@ interface RunScreenProps {
   onEnd: () => void
   onStartAgain: () => void
   onEdit: () => void
+  muted?: boolean
+  onToggleMute?: () => void
 }
 
 function formatRemaining(remainingMs: number): string {
@@ -41,6 +43,8 @@ export function RunScreen({
   onEnd,
   onStartAgain,
   onEdit,
+  muted = false,
+  onToggleMute,
 }: RunScreenProps) {
   const [confirmingEnd, setConfirmingEnd] = useState(false)
 
@@ -66,6 +70,19 @@ export function RunScreen({
       data-testid="run-screen"
       className={`flex min-h-dvh flex-col ${PHASE_CLASS[phase]}`}
     >
+      {onToggleMute && (
+        <div className="flex justify-end px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <button
+            type="button"
+            onClick={onToggleMute}
+            aria-pressed={muted}
+            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+            className="min-h-12 min-w-12 rounded-full bg-black/15 px-3 text-sm font-semibold"
+          >
+            {muted ? 'Muted' : 'Sound'}
+          </button>
+        </div>
+      )}
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 pt-8 text-center">
         <p className="text-lg font-semibold uppercase tracking-[0.2em]">{label}</p>
         {paused && <p className="text-sm font-medium uppercase tracking-wide">Paused</p>}
