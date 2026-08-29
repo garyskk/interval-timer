@@ -37,7 +37,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: /increase work/i }))
     await user.click(screen.getByRole('button', { name: /^start$/i }))
 
-    expect(loadSettings().work).toBe(21)
+    expect(loadSettings().work).toBe(25)
   })
 
   it('lists stored workouts and deletes them from History', async () => {

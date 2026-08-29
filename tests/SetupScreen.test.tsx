@@ -17,14 +17,25 @@ describe('SetupScreen', () => {
     expect(screen.getByLabelText(/estimated duration/i)).toHaveTextContent('04:00')
   })
 
-  it('increments work and updates the duration estimate', async () => {
+  it('increments work by 5 seconds and updates the duration estimate', async () => {
     const user = userEvent.setup()
     render(<SetupScreen onStart={vi.fn()} />)
 
     await user.click(screen.getByRole('button', { name: /increase work/i }))
 
-    expect(screen.getByLabelText(/work value/i)).toHaveTextContent('21s')
-    expect(screen.getByLabelText(/estimated duration/i)).toHaveTextContent('04:08')
+    expect(screen.getByLabelText(/work value/i)).toHaveTextContent('25s')
+    expect(screen.getByLabelText(/estimated duration/i)).toHaveTextContent('04:40')
+  })
+
+  it('increments sets and rounds by 1', async () => {
+    const user = userEvent.setup()
+    render(<SetupScreen onStart={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: /increase sets/i }))
+    await user.click(screen.getByRole('button', { name: /increase rounds/i }))
+
+    expect(screen.getByLabelText(/sets value/i)).toHaveTextContent('9')
+    expect(screen.getByLabelText(/rounds value/i)).toHaveTextContent('2')
   })
 
   it('does not decrement work below 1 second', async () => {

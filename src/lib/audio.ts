@@ -41,7 +41,7 @@ export function isMuted(): boolean {
 /** Resume a suspended AudioContext from a user gesture. Does not touch the media session. */
 export function unlockAudio(): void {
   const ctx = getAudioContext()
-  if (ctx && ctx.state === 'suspended') {
+  if (ctx && ctx.state !== 'running') {
     void ctx.resume()
   }
 }
@@ -51,9 +51,23 @@ export function playCue(cue: TimerCue): void {
   const ctx = getAudioContext()
   if (!ctx) return
 
+  if (ctx.state === 'suspended') {
+    void ctx.resume().then(() => {
+      if (muted) return
+      const live = getAudioContext()
+      if (!live || live.state === 'suspended') return
+      playCueNow(live, cue)
+    })
+    return
+  }
+
+  playCueNow(ctx, cue)
+}
+
+function playCueNow(ctx: AudioContext, cue: TimerCue): void {
   switch (cue.kind) {
     case 'countdown':
-      beep(ctx, TONES.countdown, 0, 0.07)
+      beep(ctx, TONES.countdown, 0, 0.12)
       break
     case 'phaseStart':
       beep(ctx, toneForPhase(cue.phase), 0, 0.22)

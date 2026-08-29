@@ -68,7 +68,7 @@ export function SetupScreen({ onStart, initialConfig = DEFAULT_CONFIG }: SetupSc
                   type="button"
                   aria-label={`Decrease ${label.toLowerCase()}`}
                   disabled={value <= bounds.min}
-                  onClick={() => step(key, -1)}
+                  onClick={() => step(key, unit === 'seconds' ? -5 : -1)}
                   className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-2xl text-slate-100 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   −
@@ -83,7 +83,7 @@ export function SetupScreen({ onStart, initialConfig = DEFAULT_CONFIG }: SetupSc
                   type="button"
                   aria-label={`Increase ${label.toLowerCase()}`}
                   disabled={value >= bounds.max}
-                  onClick={() => step(key, 1)}
+                  onClick={() => step(key, unit === 'seconds' ? 5 : 1)}
                   className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-2xl text-slate-100 hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   +

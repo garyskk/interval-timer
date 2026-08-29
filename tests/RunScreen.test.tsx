@@ -63,6 +63,44 @@ describe('RunScreen', () => {
     expect(screen.getByLabelText(/remaining/i)).toHaveTextContent('00:13')
   })
 
+  it('shows a circular phase progress ring that depletes with remaining time', () => {
+    const { rerender } = render(
+      <RunScreen
+        snapshot={snap({ remainingMs: 10_000, phaseDurationMs: 20_000 })}
+        config={config}
+        {...noop}
+      />,
+    )
+    const progress = screen.getByTestId('phase-progress')
+    expect(progress).toBeInTheDocument()
+    expect(progress).toHaveAttribute('data-progress', '0.5')
+
+    rerender(
+      <RunScreen
+        snapshot={snap({ remainingMs: 0, phaseDurationMs: 20_000 })}
+        config={config}
+        {...noop}
+      />,
+    )
+    expect(screen.getByTestId('phase-progress')).toHaveAttribute('data-progress', '0')
+
+    rerender(
+      <RunScreen
+        snapshot={snap({ remainingMs: 20_000, phaseDurationMs: 20_000 })}
+        config={config}
+        {...noop}
+      />,
+    )
+    expect(screen.getByTestId('phase-progress')).toHaveAttribute('data-progress', '1')
+  })
+
+  it('uses larger pause and skip controls', () => {
+    render(<RunScreen snapshot={snap()} config={config} {...noop} />)
+    expect(screen.getByRole('button', { name: /^pause$/i })).toHaveClass('min-h-20', 'text-3xl')
+    expect(screen.getByRole('button', { name: /^skip$/i })).toHaveClass('min-h-16', 'text-xl')
+    expect(screen.getByRole('button', { name: /^end$/i })).toHaveClass('min-h-16', 'text-xl')
+  })
+
   it('calls onPause, onResume, and onSkip', async () => {
     const user = userEvent.setup()
     const onPause = vi.fn()

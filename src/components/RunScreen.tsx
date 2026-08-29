@@ -34,6 +34,51 @@ function formatRemaining(remainingMs: number): string {
   return formatSeconds(Math.ceil(Math.max(0, remainingMs) / 1000))
 }
 
+const RING_SIZE = 100
+const RING_STROKE = 4
+const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
+
+function phaseProgress(remainingMs: number, phaseDurationMs: number): number {
+  if (phaseDurationMs <= 0) return 0
+  return Math.min(1, Math.max(0, remainingMs / phaseDurationMs))
+}
+
+function PhaseProgressRing({ progress }: { progress: number }) {
+  const offset = RING_CIRCUMFERENCE * (1 - progress)
+  return (
+    <svg
+      data-testid="phase-progress"
+      data-progress={String(progress)}
+      aria-hidden="true"
+      viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
+      className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+    >
+      <circle
+        cx={RING_SIZE / 2}
+        cy={RING_SIZE / 2}
+        r={RING_RADIUS}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={RING_STROKE}
+        className="opacity-25"
+      />
+      <circle
+        cx={RING_SIZE / 2}
+        cy={RING_SIZE / 2}
+        r={RING_RADIUS}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={RING_STROKE}
+        strokeLinecap="round"
+        strokeDasharray={RING_CIRCUMFERENCE}
+        strokeDashoffset={offset}
+        className="opacity-90 transition-[stroke-dashoffset] duration-100 ease-linear"
+      />
+    </svg>
+  )
+}
+
 export function RunScreen({
   snapshot,
   config,
@@ -64,6 +109,7 @@ export function RunScreen({
   const label = PHASE_LABEL[phase]
   const remaining = formatRemaining(snapshot.remainingMs)
   const paused = snapshot.status === 'paused'
+  const progress = phaseProgress(snapshot.remainingMs, snapshot.phaseDurationMs)
 
   return (
     <div
@@ -83,22 +129,29 @@ export function RunScreen({
           </button>
         </div>
       )}
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 pt-8 text-center">
-        <p className="text-lg font-semibold uppercase tracking-[0.2em]">{label}</p>
-        {paused && <p className="text-sm font-medium uppercase tracking-wide">Paused</p>}
-        <p
-          className="font-mono text-[22vw] leading-none font-semibold tabular-nums sm:text-8xl"
-          aria-label={`Remaining ${remaining}`}
-        >
-          {remaining}
-        </p>
-        <div className="flex gap-8 text-base font-medium">
-          <span aria-label={`Round ${snapshot.round} of ${snapshot.rounds}`}>
-            Round {snapshot.round}/{snapshot.rounds}
-          </span>
-          <span aria-label={`Set ${snapshot.set} of ${snapshot.sets}`}>
-            Set {snapshot.set}/{snapshot.sets}
-          </span>
+      <div className="flex flex-1 flex-col items-center justify-center px-4 pt-8 text-center">
+        <div className="relative mx-auto aspect-square w-[min(86vw,24rem)]">
+          <PhaseProgressRing progress={progress} />
+          <div className="absolute inset-[12%] flex flex-col items-center justify-center gap-2">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] sm:text-base">{label}</p>
+            {paused && (
+              <p className="text-xs font-medium uppercase tracking-wide sm:text-sm">Paused</p>
+            )}
+            <p
+              className="font-mono text-[16vw] leading-none font-semibold tabular-nums sm:text-6xl"
+              aria-label={`Remaining ${remaining}`}
+            >
+              {remaining}
+            </p>
+            <div className="flex gap-4 text-sm font-medium sm:gap-6 sm:text-base">
+              <span aria-label={`Round ${snapshot.round} of ${snapshot.rounds}`}>
+                Round {snapshot.round}/{snapshot.rounds}
+              </span>
+              <span aria-label={`Set ${snapshot.set} of ${snapshot.sets}`}>
+                Set {snapshot.set}/{snapshot.sets}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -116,14 +169,14 @@ export function RunScreen({
               <button
                 type="button"
                 onClick={() => setConfirmingEnd(false)}
-                className="min-h-14 flex-1 rounded-xl bg-white/20 px-4 text-lg font-semibold"
+                className="min-h-16 flex-1 rounded-xl bg-white/20 px-4 text-xl font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={onEnd}
-                className="min-h-14 flex-1 rounded-xl bg-slate-900 px-4 text-lg font-semibold text-white"
+                className="min-h-16 flex-1 rounded-xl bg-slate-900 px-4 text-xl font-semibold text-white"
               >
                 End now
               </button>
@@ -134,7 +187,7 @@ export function RunScreen({
             <button
               type="button"
               onClick={paused ? onResume : onPause}
-              className="min-h-16 w-full rounded-xl bg-black/20 px-4 text-2xl font-semibold"
+              className="min-h-20 w-full rounded-xl bg-black/20 px-4 text-3xl font-semibold"
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
@@ -142,14 +195,14 @@ export function RunScreen({
               <button
                 type="button"
                 onClick={onSkip}
-                className="min-h-14 flex-1 rounded-xl bg-black/15 px-4 text-lg font-semibold"
+                className="min-h-16 flex-1 rounded-xl bg-black/15 px-4 text-xl font-semibold"
               >
                 Skip
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingEnd(true)}
-                className="min-h-14 flex-1 rounded-xl bg-black/15 px-4 text-lg font-semibold"
+                className="min-h-16 flex-1 rounded-xl bg-black/15 px-4 text-xl font-semibold"
               >
                 End
               </button>

@@ -35,6 +35,16 @@ function App() {
   }, [])
 
   useEffect(() => {
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible' && timer.snapshot.status === 'running') {
+        unlockAudio()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange)
+  }, [timer.snapshot.status])
+
+  useEffect(() => {
     if (timer.snapshot.status === 'running') {
       savedCompleteRef.current = false
       return
@@ -57,6 +67,7 @@ function App() {
     const next = !muted
     setMuted(next)
     setAudioMuted(next)
+    if (!next) unlockAudio()
   }
 
   if (view === 'run') {
@@ -67,8 +78,14 @@ function App() {
         muted={muted}
         onToggleMute={toggleMute}
         onPause={timer.pause}
-        onResume={timer.resume}
-        onSkip={timer.skip}
+        onResume={() => {
+          unlockAudio()
+          timer.resume()
+        }}
+        onSkip={() => {
+          unlockAudio()
+          timer.skip()
+        }}
         onEnd={timer.end}
         onStartAgain={() => {
           unlockAudio()
